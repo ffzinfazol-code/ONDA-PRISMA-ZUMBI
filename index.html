@@ -260,28 +260,36 @@ body.hedit :is(#hpb,#stb,#am){pointer-events:auto}body.hedit :is(#hpb,#stb,#joy,
 .wpic.cfire{animation:fl 1s ease-in-out infinite}.wpic.craio{animation:zp 1.2s linear infinite}
 .rt .wpic{font-size:20px}
 
-/* ===== INTERFACE DE NATAL NO LOBBY ===== */
-#xm{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-body:not(.play) #xm{display:block}
-#xm .vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,#0a2a5a66 100%),linear-gradient(180deg,#b3122a30 0%,transparent 28%,transparent 70%,#1c6b3a40 100%)}
-#xm .gar{position:absolute;top:0;left:0;right:0;height:46px;background:radial-gradient(ellipse 60px 16px at 50% 0,#1c6b3a 98%,transparent 100%) 0 0/60px 22px repeat-x;filter:drop-shadow(0 3px 3px #0008)}
-#xm .lt{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;display:flex;justify-content:space-around;padding:0 6px}
-#xm .lt i{width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:xmb 1.6s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes xmb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
-#xm .hill{position:absolute;left:-10%;right:-10%;bottom:-40px;height:90px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#fff,#cfe3ff);box-shadow:0 -4px 16px #fff8}
-#xm .ban{position:absolute;top:calc(env(safe-area-inset-top,0px) + 34px);left:50%;transform:translateX(-50%);padding:3px 16px;border-radius:14px;font-weight:900;font-size:13px;letter-spacing:1px;color:#fff;background:linear-gradient(90deg,#b3122a,#e0344b,#b3122a);border:2px solid #ffd34d;box-shadow:0 0 12px #e0344b99;white-space:nowrap}
-#xm .fl{position:absolute;top:-12px;color:#fff;text-shadow:0 0 6px #9fd0ff;animation:xmf linear infinite;will-change:transform}
-@keyframes xmf{to{transform:translate3d(var(--x),105vh,0) rotate(360deg)}}
-body:not(.play) #play{box-shadow:0 0 0 2px #b3122a,0 0 16px #ff4d6acc!important}
-body:not(.play) #sk,body:not(.play) #bxb,body:not(.play) #msel{border:2px solid #2ea84f!important;box-shadow:0 0 12px #2ea84f99}
-body:not(.play) #play::before{content:"\1F385";position:absolute;left:-16px;top:-18px;font-size:24px;transform:rotate(-18deg);font-style:normal}
-@media (prefers-reduced-motion:reduce){#xm .fl,#xm .lt i{animation:none}}
+/* ===== NATAL: interface festiva ===== */
+#dl .dbtn.nat{position:relative;overflow:hidden;box-shadow:0 8px 24px #0008,0 0 0 3px #ffd24d55,0 0 26px #ff4d5e88;animation:nglow 2.6s ease-in-out infinite}
+#dl .dbtn.nat:not(.cur){animation:none;box-shadow:0 8px 24px #0008}
+#dl .dbtn.nat>*{position:relative;z-index:2}
+#dl .dbtn.nat>.nsn,#dl .dbtn.nat>.nlt,#dl .dbtn.nat>.nrb{position:absolute}
+#dl .dbtn.nat::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0000 35%,#3a0710cc),radial-gradient(circle at 50% 0,#ffd24d33,transparent 60%);pointer-events:none}
+#dl .dbtn.nat .de{filter:drop-shadow(0 0 12px #ff4d5e);animation:nbob 2.4s ease-in-out infinite}
+#dl .dbtn.nat .dn{font-size:30px;letter-spacing:1px;background:linear-gradient(180deg,#fff 20%,#ffd24d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 3px #000c)}
+#dl .dbtn.nat .dtag{background:linear-gradient(90deg,#1f6a3a,#2ea84f);border:2px solid #ffd24d;color:#fff}
+#dl .dbtn.nat .dgo{background:linear-gradient(180deg,#e8453c,#a3141f);border:2px solid #ffd24d;box-shadow:0 3px 0 #5a0a10,0 0 14px #ff4d5e88}
+.nlt{top:0;left:0;right:0;height:22px;display:flex;justify-content:space-around;align-items:flex-start;z-index:3;pointer-events:none;border-top:3px solid #1f6a3a}
+.nlt i{display:block;width:10px;height:14px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:1px;background:var(--b);box-shadow:0 0 10px 2px var(--b);animation:ntw 1.4s ease-in-out infinite}
+.nlt i:nth-child(4n+1){--b:#ff4d5e}.nlt i:nth-child(4n+2){--b:#ffd24d;animation-delay:.35s}.nlt i:nth-child(4n+3){--b:#4dff88;animation-delay:.7s}.nlt i:nth-child(4n){--b:#5ad0ff;animation-delay:1.05s}
+.nrb{top:30px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font-size:11px;font-weight:800;letter-spacing:.8px;padding:3px 10px;border-radius:10px;background:#a3141f;border:2px solid #ffd24d;color:#fff;text-shadow:none}
+.nsn{inset:0;z-index:3;pointer-events:none;opacity:.9;background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff,#0000),radial-gradient(2px 2px at 90px 80px,#fff,#0000),radial-gradient(3px 3px at 140px 20px,#fffd,#0000),radial-gradient(2px 2px at 60px 130px,#fff,#0000),radial-gradient(2.5px 2.5px at 170px 150px,#fff,#0000);background-size:180px 180px;animation:nsnow 7s linear infinite}
+@keyframes nsnow{to{background-position:-30px 180px}}
+@keyframes ntw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes nbob{50%{transform:translateY(-6px) rotate(-4deg)}}
+@keyframes nglow{50%{box-shadow:0 8px 24px #0008,0 0 0 3px #ffd24daa,0 0 40px #ff4d5ecc}}
+#dif.xmas{background:radial-gradient(circle at 50% -10%,#3a1a5acc,transparent 60%),linear-gradient(180deg,#0a1838f2,#220a1ef5)}
+#dif.xmas h2{background:linear-gradient(90deg,#ff6a6a,#fff,#4dff88);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px;filter:drop-shadow(0 2px 4px #000a)}
+#dif.xmas h2::before{content:'🎄 '}#dif.xmas h2::after{content:' 🎁'}
+#dif.xmas::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2.5px 2.5px at 30px 40px,#fff,#0000),radial-gradient(2px 2px at 120px 110px,#fffc,#0000),radial-gradient(3px 3px at 200px 30px,#fff,#0000),radial-gradient(2px 2px at 260px 170px,#fff,#0000),radial-gradient(2px 2px at 80px 210px,#fffb,#0000);background-size:300px 260px;animation:nsnow2 12s linear infinite}
+@keyframes nsnow2{to{background-position:-40px 260px}}
+#dif.xmas>*{position:relative;z-index:1}
+#dif.xmas>.xb{position:absolute}
+#dif.xmas .dhint{color:#ffd24d}
+@media (prefers-reduced-motion:reduce){.nsn,#dif.xmas::before,.nlt i,#dl .dbtn.nat,#dl .dbtn.nat .de{animation:none!important}}
+@media (orientation:landscape) and (max-height:520px){#dl .dbtn.nat .dn{font-size:21px}.nrb{top:26px;font-size:9px;padding:1px 8px}.nlt{height:18px}.nlt i{width:8px;height:11px}}
 </style></head><body>
-<div id="xm"><div class="vg"></div><div class="gar"></div><div class="lt" id="xml"></div><div class="ban">🎄 FELIZ NATAL 🎄</div><div class="hill"></div></div>
-<script>(function(){var x=document.getElementById('xm'),l=document.getElementById('xml'),C=['#ff3b4d','#ffd34d','#3bff7a','#4dc3ff'],i,e;
-for(i=0;i<18;i++){e=document.createElement('i');e.style.setProperty('--c',C[i%4]);e.style.setProperty('--d',(i*.23%1.6)+'s');l.appendChild(e)}
-for(i=0;i<34;i++){e=document.createElement('div');e.className='fl';e.textContent=i%5?'\u2744':'\u2745';e.style.left=(Math.random()*100)+'%';e.style.fontSize=(8+Math.random()*14)+'px';e.style.opacity=(.5+Math.random()*.5).toFixed(2);e.style.setProperty('--x',((Math.random()-.5)*80)+'px');e.style.animationDuration=(6+Math.random()*8)+'s';e.style.animationDelay=(-Math.random()*12)+'s';x.appendChild(e)}})()</script>
-
 <button id="fsb" title="Tela cheia">⛶</button><button id="skipi">⏭ Pular</button><div id="rot"><span>📱</span>Gire o celular para o modo horizontal</div>
 <div id="top"><span>🪙 <span id="cn">0</span></span><span>💎 <span id="gm">0</span></span><span>🪐 <span id="sp">0</span></span><span id="nm"></span><span id="snd" style="cursor:pointer">🔊</span><span id="lvl" style="flex-basis:100%;font-size:13px"></span></div>
 <div id="ttl">👑 GAME OWNER</div><button id="sk">👕 Skins</button><button id="bxb">🛒 Loja</button><button id="msel"><span><small>MODO</small><b id="mselt">—</b></span><i>▼</i></button><button id="play">JOGAR</button><button id="clb">🎖 Classes</button><button id="ofb">📴 Offline</button><button id="pb" title="Passe">🎟</button><button id="tb">🏷 Títulos</button><button id="pf">👤 Perfil</button><button id="cfb">⚙️ Config</button>
@@ -1053,7 +1061,7 @@ function dbBg(k,d){const key=k+'-'+d;return DBC[key]||(DBC[key]='url("data:image
 function dbRefresh(){document.querySelectorAll('#dl .dbtn').forEach(b=>{b.style.background=dbBg(mapSel,+b.dataset.i)})}
 function dVis(i){return mapSel==3?i==5:i<5}
 function dVisApply(){[...dl.children].forEach((c,i)=>c.style.display=dVis(i)?'':'none');[...dd.children].forEach((c,i)=>c.style.display=dVis(i)?'':'none');dGo(mapSel==3?5:Math.min(dsel,4),0);dDots()}
-function renderMaps(){const el=$('ml');el.innerHTML='';MP.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.n;b.style.background=i==mapSel?'#2ea84f':'#2d3a7a';b.onclick=()=>{mapSel=i;renderMaps()};el.appendChild(b)});dbRefresh();dVisApply()}
+function renderMaps(){const el=$('ml');el.innerHTML='';$('dif').classList.toggle('xmas',!!MP[mapSel].nat);MP.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m.n;b.style.background=i==mapSel?(m.nat?'linear-gradient(180deg,#e8453c,#a3141f)':'#2ea84f'):'#2d3a7a';if(m.nat)b.style.border='2px solid #ffd24d';b.onclick=()=>{mapSel=i;renderMaps()};el.appendChild(b)});dbRefresh();dVisApply()}
 const PT2=[[10,'🪙 800',()=>{S.c+=800}],[20,'💎 20',()=>{S.g+=20}],[30,'🪙 2000',()=>{S.c+=2000}],[40,'💎 50',()=>{S.g+=50}],[50,'👑 Skin exclusiva: Lenda do Passe',()=>{const i=SK.findIndex(q=>q.pass);if(!S.own.includes(i))S.own.push(i)}]];
 function renderPass(){const el=$('pl');el.innerHTML='';const lv=S.lv||1;S.pc=S.pc||[];$('pbar').style.width=Math.min(100,lv/50*100)+'%';$('ptx').textContent='Nível do passe: '+Math.min(lv,50)+' / 50';$('plv').querySelector('b').textContent=Math.min(lv,50);
  const nx=PT2.find(q=>!S.pc.includes(q[0]));$('pxt').textContent=lv>=50?'🏆 Passe completo!':'XP '+(S.xp||0)+'/'+need(lv)+(nx?' · próxima recompensa: nível '+nx[0]:'');
@@ -1279,7 +1287,7 @@ function dNear(){const mid=dl.scrollLeft+dl.clientWidth/2;let bi=0,bd=1e9;[...dl
 function dGo(i,sm){i=Math.max(0,Math.min(D.length-1,i));if(!dVis(i))i=mapSel==3?5:4;dl.scrollTo({left:dCen(dl.children[i])-dl.clientWidth/2,behavior:sm?'smooth':'auto'})}
 function dDots(){const n=dNear();[...dl.children].forEach((c,i)=>c.classList.toggle('cur',i==n));[...dd.children].forEach((o,i)=>o.classList.toggle('on',i==n))}
 D.forEach((d,i)=>{const b=document.createElement('button');b.className='dbtn';b.dataset.i=i;b.style.background=dbBg(mapSel,i);b.style.borderColor=d.c;b.style.color='#fff';b.style.textShadow='0 2px 5px #000c';
- b.innerHTML='<span class="de">'+d.e+'</span><b class="dn">'+d.n+'</b><small>'+d.t+'</small><span class="dtag">Recompensa x'+String(d.rw).replace('.',',')+'</span><span class="dgo">✔ ESCOLHER</span>';
+ b.innerHTML='<span class="de">'+d.e+'</span><b class="dn">'+d.n+'</b><small>'+d.t+'</small><span class="dtag">Recompensa x'+String(d.rw).replace('.',',')+'</span><span class="dgo">✔ ESCOLHER</span>';if(d.nat){b.classList.add('nat');b.insertAdjacentHTML('afterbegin','<span class="nlt">'+'<i></i>'.repeat(9)+'</span><span class="nsn"></span><span class="nrb">🎁 ESPECIAL DE NATAL</span>')}
  b.onclick=()=>{if(dNear()!==i){dGo(i,1);beep(500,.05);return}dsel=i;$('dif').style.display='none';beep(700,.1);ui(true)};dl.appendChild(b);
  const o=document.createElement('i');o.style.setProperty('--c',d.c);o.onclick=()=>dGo(i,1);dd.appendChild(o)});
 dl.addEventListener('scroll',dDots,{passive:true});
