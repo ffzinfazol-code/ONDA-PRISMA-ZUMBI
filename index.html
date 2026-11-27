@@ -245,14 +245,14 @@ body.hedit :is(#hpb,#stb,#am){pointer-events:auto}body.hedit :is(#hpb,#stb,#joy,
 #fradd input{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid #fff4;background:#1b2150;color:#fff;text-align:center;width:150px;text-transform:uppercase;letter-spacing:2px;user-select:text;-webkit-user-select:text}
 
 /* ===== LOBBY ESTILO FF: botão JOGAR + seletor de modo ===== */
-#play{left:auto!important;right:18px!important;transform:none!important;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;min-width:min(250px,44vw);padding:14px 34px!important;border-radius:6px!important;font-size:30px!important;font-weight:900!important;font-style:italic;letter-spacing:2px;color:#2b1500!important;text-shadow:0 1px 0 #fff8;background:linear-gradient(180deg,#ffe34d 0%,#ffb100 55%,#ff8a00 100%)!important;border:3px solid #fff3a8!important;transform:skewX(-10deg)!important;box-shadow:0 5px 0 #a64f00,0 0 22px #ffb100aa;animation:ffp 1.6s ease-in-out infinite}
+#play{left:auto!important;right:18px!important;transform:none!important;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;min-width:min(150px,28vw);padding:7px 20px!important;border-radius:5px!important;font-size:19px!important;font-weight:900!important;font-style:italic;letter-spacing:1px;color:#2b1500!important;text-shadow:0 1px 0 #fff8;background:linear-gradient(180deg,#ffe34d 0%,#ffb100 55%,#ff8a00 100%)!important;border:3px solid #fff3a8!important;transform:skewX(-10deg)!important;box-shadow:0 5px 0 #a64f00,0 0 22px #ffb100aa;animation:ffp 1.6s ease-in-out infinite}
 #play:active{transform:skewX(-10deg) translateY(4px)!important;box-shadow:0 1px 0 #a64f00,0 0 12px #ffb100}
 @keyframes ffp{0%,100%{box-shadow:0 5px 0 #a64f00,0 0 14px #ffb10088}50%{box-shadow:0 5px 0 #a64f00,0 0 30px #ffd34dff}}
-#msel{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);min-width:min(250px,44vw);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;border-radius:6px;transform:skewX(-10deg);background:linear-gradient(180deg,#1d2a5c,#0c1230);border:2px solid #ffd34d;border-left-width:6px;box-shadow:0 0 14px #0009;font-weight:800;text-align:left;z-index:5}
+#msel{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 58px);min-width:min(150px,28vw);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 10px;border-radius:5px;transform:skewX(-10deg);background:linear-gradient(180deg,#1d2a5c,#0c1230);border:2px solid #ffd34d;border-left-width:6px;box-shadow:0 0 14px #0009;font-weight:800;text-align:left;z-index:5}
 #msel>*{transform:skewX(10deg)}
-#msel small{display:block;font-size:10px;font-weight:700;letter-spacing:1.5px;color:#ffd34d;opacity:.95}
-#msel b{display:block;font-size:17px;line-height:1.15}
-#msel i{font-style:normal;font-size:20px;color:#ffd34d}
+#msel small{display:block;font-size:8px;font-weight:700;letter-spacing:1.5px;color:#ffd34d;opacity:.95}
+#msel b{display:block;font-size:12px;line-height:1.1}
+#msel i{font-style:normal;font-size:14px;color:#ffd34d}
 #msel:active{filter:brightness(1.3)}
 #dif .dgo{background:linear-gradient(180deg,#ffe34d,#ff9a00)!important;color:#2b1500!important;font-weight:900;font-style:italic}
 
@@ -1352,10 +1352,11 @@ function startJump(z){z.at=1;z.t=0;z.sx=z.x;z.sz=z.z;z.tx=plx;z.tz=plz;
  z.fill=new THREE.Mesh(new THREE.CircleGeometry(BR,48),new THREE.MeshBasicMaterial({color:0xff2222,transparent:true,opacity:.25,side:THREE.DoubleSide}));
  [z.ring,z.fill].forEach(m=>{m.rotation.x=-Math.PI/2;m.position.set(z.tx,.07,z.tz);scene.add(m)});
  z.h.aL.rotation.x=z.h.aR.rotation.x=-3.1;say('\u26a0 CUIDADO! Saia do c\u00edrculo!',1.8);beep(140,.5,'sawtooth')}
-function startDash(z){const dx=plx-z.x,dz=plz-z.z,d=Math.hypot(dx,dz)||1;z.at=2;z.t=0;z.dx=dx/d;z.dz=dz/d;z.sx=z.x;z.sz=z.z;z.dd=Math.min(40,d+12);z.dh=0;z.fill=null;
+function dashTgt(z){z.dtu=0;if(!(CO.in&&CO.h&&CO.fn.alive))return{x:plx,z:plz,u:0};const L=CO.fn.alive();if(!L.length)return{x:plx,z:plz,u:0};const t=L[(z.dti|0)%L.length];z.dti=(z.dti|0)+1;z.dtu=t.u;return t}
+function startDash(z){const tg=dashTgt(z),dx=tg.x-z.x,dz=tg.z-z.z,d=Math.hypot(dx,dz)||1;z.dhu=null;z.at=2;z.t=0;z.dx=dx/d;z.dz=dz/d;z.sx=z.x;z.sz=z.z;z.dd=Math.min(40,d+12);z.dh=0;z.fill=null;
  z.ring=new THREE.Mesh(new THREE.PlaneGeometry(3,z.dd),new THREE.MeshBasicMaterial({color:0xff2222,transparent:true,opacity:.35,side:THREE.DoubleSide}));
  z.ring.rotation.order='YXZ';z.ring.rotation.y=Math.atan2(-z.dx,-z.dz);z.ring.rotation.x=-Math.PI/2;z.ring.position.set(z.sx+z.dx*z.dd/2,.07,z.sz+z.dz*z.dd/2);scene.add(z.ring);
- z.h.aL.rotation.x=z.h.aR.rotation.x=-.4;say('\u26a0 CUIDADO! O chef\u00e3o vai avan\u00e7ar! Saia da linha!',2);beep(120,.8,'sawtooth')}
+ z.h.aL.rotation.x=z.h.aR.rotation.x=-.4;say('\u26a0 CUIDADO! O chef\u00e3o vai avan\u00e7ar! Saia da linha!',2);beep(120,.8,'sawtooth');if(CO.in&&CO.h&&CO.fn.dashW)CO.fn.dashW(z)}
 function bossAI(dt){const z=Z.find(q=>q.boss);
  if(z&&z.rise<=0){
   if(z.bk&&(!z.at||z.at>=3)){bossAI2(z,dt)}
@@ -1367,7 +1368,7 @@ function bossAI(dt){const z=Z.find(q=>q.boss);
     shake=.8;beep(60,.5,'sawtooth',.1)}}
   else if(z.at==2){z.t+=dt;z.ring.material.opacity=.25+.2*Math.abs(Math.sin(z.t*12));
    if(z.t>1.4){const k=Math.min(1,(z.t-1.4)/.45);z.x=z.sx+z.dx*z.dd*k;z.z=z.sz+z.dz*z.dd*k;
-    if(!z.dh&&Math.hypot(plx-z.x,plz-z.z)<z.r+.9){z.dh=1;bossHit(z)}
+    if(!z.dh&&!(CO.in&&CO.down)&&Math.hypot(plx-z.x,plz-z.z)<z.r+.9){z.dh=1;bossHit(z)}if(CO.in&&CO.h&&CO.fn.dashHit)CO.fn.dashHit(z);
     if(k>=1){z.at=0;z.sc=6;z.h.aL.rotation.x=z.h.aR.rotation.x=-1.4;scene.remove(z.ring);z.ring=null}}}}
  for(let i=HL.length-1;i>=0;i--){const h=HL[i];if((h.t-=dt)<=0){scene.remove(h.m);HL.splice(i,1);if(h.fn)h.fn()}}}
 function ringTel(x,zz,r,t,col,fn){const g=new THREE.Group(),rg=new THREE.Mesh(new THREE.RingGeometry(r-.25,r,48),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9,side:THREE.DoubleSide})),fl=new THREE.Mesh(new THREE.CircleGeometry(r,48),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.25,side:THREE.DoubleSide}));[rg,fl].forEach(m=>{m.rotation.x=-Math.PI/2;g.add(m)});g.position.set(x,.07,zz);scene.add(g);HL.push({m:g,t,fn})}
@@ -1671,7 +1672,7 @@ function update(dt){
  grUpd(dt);if(!CO.g){bossAI(dt);roarAI(dt)}for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.vy-=14*dt;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;if((p.t-=dt)<=0||p.m.position.y<0){scene.remove(p.m);PT.splice(i,1)}}for(const z of Z){const tg=coopTgt(z),dx=tg.x-z.x,dz=tg.z-z.z,d=Math.hypot(dx,dz);if(CO.g)coopStep(z,dt);
   if(CO.g||z.at||z.rise>0||z.ro>0||(z.shock>0&&!z.boss)){}else if(d>z.r+.5){z.x+=dx/d*z.sp*dt;z.z+=dz/d*z.sp*dt}
   else if((z.cd-=dt)<=0){z.cd=.9;if(tg.r)coopHurt(tg.r,z.dmg);else{{const ab=Math.min(ar,z.dmg);ar-=ab;hp-=(z.dmg-ab)*rbDef()}hurt=1;SFX.hurt()}}
-  z.h.g.rotation.y=Math.atan2(dx,dz);push(z,z.r);
+  z.h.g.rotation.y=(z.boss&&z.at==2&&z.dx!=null)?Math.atan2(z.dx,z.dz):Math.atan2(dx,dz);push(z,z.r);
   {const pr=z.shock>0&&!z.boss?0:1;z.h.lL.rotation.x=Math.sin(T*6+z.ph)*.7*pr;z.h.lR.rotation.x=-Math.sin(T*6+z.ph)*.7*pr}}
  for(let i=0;i<Z.length;i++)for(let j=i+1;j<Z.length;j++){const a=Z[i],b=Z[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),m=a.r+b.r;if(d<m&&d>.001){const o=(m-d)/2;a.x-=dx/d*o;a.z-=dz/d*o;b.x+=dx/d*o;b.z+=dz/d*o}}
  for(const z of Z){let ry=0;if(z.rise>0){z.rise-=dt;const k=Math.max(0,z.rise)/z.rt;ry=-k*3.2*z.h.g.scale.x;z.h.aL.rotation.x=z.h.aR.rotation.x=-3.1+(1-k)*1.7}z.h.g.position.set(z.x+(z.rise>0?Math.sin(T*50)*.06:0),ry+(z.jy||0),z.z);updBar(z);fxZ(z,dt);if(z.gz&&z.rise<=0&&R()<dt*8)burstFx(z.x+(R()-.5)*.6,(1.1+R()*1.4)*z.h.g.scale.x,z.z+(R()-.5)*.6,0xffd24d,1)}
@@ -1721,7 +1722,7 @@ function update(dt){
    if(--b.pr<=0){gone=true;break}}}
   if(gone){scene.remove(b.m);if(b.m.geometry)b.m.geometry.dispose();Bu.splice(i,1)}}
  for(let i=Z.length-1;i>=0;i--)if(Z[i].hp<=0&&!CO.g){const z=Z[i];if(z.bar){scene.remove(z.bar);z.bar=null}z.h.g.rotation.order='YXZ';DY.push({h:z.h,t:0,x:z.x,z:z.z,sc:z.h.g.scale.x});blood(z.x,z.z);Z.splice(i,1);kills++;{const fd=fixedDrop(z);coopKill(z,fd);if(fd){if(D[dsel].inf)dropCoin(z.x,z.z,fd);else rm+=fd}}if(z.boss){if(z.ring)scene.remove(z.ring,z.fill);bossDown(z)}SFX.zdie(z.boss);if(z.gz){burstFx(z.x,1.8,z.z,0xffd24d,22);say('🎩💎 Zumbi do Gorro Dourado derrotado!',3);beep(880,.15,'square',.08);beep(1320,.28,'square',.08)}
-  if(R()<.1){const m=mkDrum();m.position.set(z.x,.6,z.z);scene.add(m);PK.push({m,x:z.x,z:z.z})}}
+  if(R()<.1){const m=mkDrum();m.position.set(z.x,.6,z.z);scene.add(m);PK.push({m,x:z.x,z:z.z});if(CO.in&&CO.h&&CO.fn.drum)CO.fn.drum(z.x,z.z)}}
  updDead(dt);
  for(let i=PK.length-1;i>=0;i--){const p=PK[i];p.m.rotation.y+=dt*3;if(Math.hypot(p.x-plx,p.z-plz)<1.2){hp=Math.min(mh,hp+25);scene.remove(p.m);PK.splice(i,1);SFX.eat()}}
  for(let i=CN.length-1;i>=0;i--){const c=CN[i];c.t+=dt;c.m.rotation.y+=dt*4;c.m.position.y=.8+Math.sin(c.t*4)*.12;const d=Math.hypot(c.x-plx,c.z-plz);if(d<4&&d>.01){c.x+=(plx-c.x)/d*8*dt;c.z+=(plz-c.z)/d*8*dt;c.m.position.x=c.x;c.m.position.z=c.z}if(d<1.3){const cg=Math.round(c.g*rbGain());rm+=cg;popCoin(cg);scene.remove(c.m);CN.splice(i,1);SFX.eat()}}
@@ -2209,7 +2210,7 @@ F.friends=function(){const r=[],tn=nowS();for(const u in P){const p=P[u];if(!p||
 F.hideAvs=function(){for(const u in P){try{hideAv(P[u])}catch(e){}}};
 F.start=function(){
  if(!rid||!db||!CO.on)return;
- CO.in=1;CO.down=0;CO.off=0;CO.ending=0;
+ CO.in=1;CO.down=0;CO.off=0;CO.ending=0;CO.bhc=0;
  $e('coP').style.display='none';
  if(CO.h){db.ref('rooms/'+rid+'/z').remove();db.ref('rooms/'+rid+'/go').set({d:dsel,m:mapSel,t:Date.now()})}
  pub()};
@@ -2225,6 +2226,11 @@ F.tgt=function(z){
  for(const u in P){const p=P[u];if(p.x==null||p.d||(p.hp!=null&&p.hp<=0)||tn-(p.seen||0)>8)continue;const d=Math.hypot(p.x-z.x,p.z-z.z);if(d<bd){bd=d;bx=p.x;bz=p.z;br=u}}
  return{x:bx,z:bz,r:br}};
 F.hurt=function(u,d){hq[u]=(hq[u]||0)+d};
+/* super dash do chefão: lista de jogadores vivos (convidados primeiro, depois o anfitrião) */
+F.alive=function(){const L=[],tn=nowS();for(const u of Object.keys(P).sort()){const p=P[u];if(!p||p.x==null||p.d||(p.hp!=null&&p.hp<=0)||tn-(p.seen||0)>8)continue;L.push({x:p.x,z:p.z,u:u})}if(!CO.down&&hp>0)L.push({x:plx,z:plz,u:0});return L};
+F.drum=function(x,z){bcast({t:'fr',x:+x.toFixed(2),z:+z.toFixed(2)})};
+F.dashW=function(z){bcast({t:'dw',x:+z.sx.toFixed(2),z:+z.sz.toFixed(2),dx:+z.dx.toFixed(3),dz:+z.dz.toFixed(3),dd:+z.dd.toFixed(1),u:z.dtu||0})};
+F.dashHit=function(z){if(!z.dhu)z.dhu={};const tn=nowS();for(const u in P){const p=P[u];if(z.dhu[u]||!p||p.x==null||p.d||(p.hp!=null&&p.hp<=0)||tn-(p.seen||0)>8)continue;if(Math.hypot(p.x-z.x,p.z-z.z)<z.r+.9){z.dhu[u]=1;send(u,{t:'bh',w:wave,bk:z.bk?1:0,sf:z.sf||.45,bn:z.bn||''})}}};
 F.kill=function(z,fd){if(!CO.h)return;kq.n++;kq.c+=fd||0;if(z.boss)kq.b=1};
 F.wave=function(){if(CO.h)bcast({t:'w'})};
 F.end=function(w,c,g){if(!CO.h||CO.ending)return;CO.ending=1;bcast({t:'e',w:w?1:0,c:c|0,g:g|0})};
@@ -2281,6 +2287,22 @@ function handle(v){
   case 'e':
    if(!CO.ending&&mode!='over'&&mode!='menu'){CO.ending=1;try{$e('shp').style.display='none'}catch(e){}
     if(v.w){const c=v.c|0,g=v.g|0;S.c+=c;S.g+=g;save();startWin(c,g)}else finish()}break;
+  case 'fr':{ /* frango caiu: aparece pra mim também */
+   if(mode!='play'&&mode!='shop')break;
+   if(typeof PK==='undefined'||PK.length>60)break;
+   const m=mkDrum();m.position.set(+v.x||0,.6,+v.z||0);scene.add(m);PK.push({m:m,x:+v.x||0,z:+v.z||0});break}
+ case 'dw':{ /* aviso do super dash do chefão: linha vermelha */
+   if(mode!='play'&&mode!='shop')break;
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(3,v.dd),new THREE.MeshBasicMaterial({color:0xff2222,transparent:true,opacity:.35,side:THREE.DoubleSide}));
+   m.rotation.order='YXZ';m.rotation.y=Math.atan2(-v.dx,-v.dz);m.rotation.x=-Math.PI/2;m.position.set(v.x+v.dx*v.dd/2,.07,v.z+v.dz*v.dd/2);scene.add(m);
+   const t0=nowS(),iv=setInterval(()=>{const e=nowS()-t0;m.material.opacity=.25+.2*Math.abs(Math.sin(e*12));if(e>1.9||(mode!='play'&&mode!='shop')){clearInterval(iv);scene.remove(m)}},50);
+   say(v.u===me?'⚠ O chefão vai avançar em VOCÊ! Saia da linha!':'⚠ CUIDADO! O chefão vai avançar! Saia da linha!',2);try{beep(120,.8,'sawtooth')}catch(e){}break}
+  case 'bh':{ /* o super dash do chefão te acertou */
+   if(mode!='play'||CO.down)break;
+   if(v.bk){bossStrike(v.sf||.45,'💥 '+(v.bn||'Chefão')+' tirou '+Math.round((v.sf||.45)*100)+'% da sua vida!');break}
+   if((v.w|0)>=10){if(hp>=mh-.5){hp=Math.max(1,mh*.01);say('💀 O chefão te deixou com 1% de vida!',3)}else{hp=0;say('☠ O chefão tirou o resto da sua vida!',3)}}
+   else{CO.bhc=(CO.bhc|0)+1;if(CO.bhc==1){hp=hp/2;say('💥 O chefão tirou metade da sua vida!',3)}else{hp=0;say('☠ O chefão tirou o resto da sua vida!',3)}}
+   hurt=1;break}
   case 'd': /* (anfitrião) dano que o convidado causou nos zumbis */
    if(CO.h&&v.m){for(const id in v.m){const z=Z.find(q=>q.id==id);if(z&&z.hp>0)z.hp-=+v.m[id]||0}}break}}
 
