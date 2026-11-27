@@ -259,7 +259,29 @@ body.hedit :is(#hpb,#stb,#am){pointer-events:auto}body.hedit :is(#hpb,#stb,#joy,
 .bxcard.cfire{box-shadow:0 0 18px #ff5a1acc,inset 0 0 14px #ff5a1a66}.bxcard.craio{box-shadow:0 0 18px #19d9ffcc,inset 0 0 14px #19d9ff66}
 .wpic.cfire{animation:fl 1s ease-in-out infinite}.wpic.craio{animation:zp 1.2s linear infinite}
 .rt .wpic{font-size:20px}
+
+/* ===== INTERFACE DE NATAL NO LOBBY ===== */
+#xm{display:none;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+body:not(.play) #xm{display:block}
+#xm .vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,#0a2a5a66 100%),linear-gradient(180deg,#b3122a30 0%,transparent 28%,transparent 70%,#1c6b3a40 100%)}
+#xm .gar{position:absolute;top:0;left:0;right:0;height:46px;background:radial-gradient(ellipse 60px 16px at 50% 0,#1c6b3a 98%,transparent 100%) 0 0/60px 22px repeat-x;filter:drop-shadow(0 3px 3px #0008)}
+#xm .lt{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;display:flex;justify-content:space-around;padding:0 6px}
+#xm .lt i{width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:xmb 1.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes xmb{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+#xm .hill{position:absolute;left:-10%;right:-10%;bottom:-40px;height:90px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#fff,#cfe3ff);box-shadow:0 -4px 16px #fff8}
+#xm .ban{position:absolute;top:calc(env(safe-area-inset-top,0px) + 34px);left:50%;transform:translateX(-50%);padding:3px 16px;border-radius:14px;font-weight:900;font-size:13px;letter-spacing:1px;color:#fff;background:linear-gradient(90deg,#b3122a,#e0344b,#b3122a);border:2px solid #ffd34d;box-shadow:0 0 12px #e0344b99;white-space:nowrap}
+#xm .fl{position:absolute;top:-12px;color:#fff;text-shadow:0 0 6px #9fd0ff;animation:xmf linear infinite;will-change:transform}
+@keyframes xmf{to{transform:translate3d(var(--x),105vh,0) rotate(360deg)}}
+body:not(.play) #play{box-shadow:0 0 0 2px #b3122a,0 0 16px #ff4d6acc!important}
+body:not(.play) #sk,body:not(.play) #bxb,body:not(.play) #msel{border:2px solid #2ea84f!important;box-shadow:0 0 12px #2ea84f99}
+body:not(.play) #play::before{content:"\1F385";position:absolute;left:-16px;top:-18px;font-size:24px;transform:rotate(-18deg);font-style:normal}
+@media (prefers-reduced-motion:reduce){#xm .fl,#xm .lt i{animation:none}}
 </style></head><body>
+<div id="xm"><div class="vg"></div><div class="gar"></div><div class="lt" id="xml"></div><div class="ban">🎄 FELIZ NATAL 🎄</div><div class="hill"></div></div>
+<script>(function(){var x=document.getElementById('xm'),l=document.getElementById('xml'),C=['#ff3b4d','#ffd34d','#3bff7a','#4dc3ff'],i,e;
+for(i=0;i<18;i++){e=document.createElement('i');e.style.setProperty('--c',C[i%4]);e.style.setProperty('--d',(i*.23%1.6)+'s');l.appendChild(e)}
+for(i=0;i<34;i++){e=document.createElement('div');e.className='fl';e.textContent=i%5?'\u2744':'\u2745';e.style.left=(Math.random()*100)+'%';e.style.fontSize=(8+Math.random()*14)+'px';e.style.opacity=(.5+Math.random()*.5).toFixed(2);e.style.setProperty('--x',((Math.random()-.5)*80)+'px');e.style.animationDuration=(6+Math.random()*8)+'s';e.style.animationDelay=(-Math.random()*12)+'s';x.appendChild(e)}})()</script>
+
 <button id="fsb" title="Tela cheia">⛶</button><button id="skipi">⏭ Pular</button><div id="rot"><span>📱</span>Gire o celular para o modo horizontal</div>
 <div id="top"><span>🪙 <span id="cn">0</span></span><span>💎 <span id="gm">0</span></span><span>🪐 <span id="sp">0</span></span><span id="nm"></span><span id="snd" style="cursor:pointer">🔊</span><span id="lvl" style="flex-basis:100%;font-size:13px"></span></div>
 <div id="ttl">👑 GAME OWNER</div><button id="sk">👕 Skins</button><button id="bxb">🛒 Loja</button><button id="msel"><span><small>MODO</small><b id="mselt">—</b></span><i>▼</i></button><button id="play">JOGAR</button><button id="clb">🎖 Classes</button><button id="ofb">📴 Offline</button><button id="pb" title="Passe">🎟</button><button id="tb">🏷 Títulos</button><button id="pf">👤 Perfil</button><button id="cfb">⚙️ Config</button>
@@ -954,8 +976,8 @@ function renderShop(){const el=$('shl');el.innerHTML='';coopShop(el);
   const b=document.createElement('button');b.textContent=lv>=3?'MÁX':'🪙 '+cost;if(lv>=3)b.disabled=true;else b.onclick=()=>{if(rm<cost){beep(150,.2,'sawtooth');b.textContent='Sem dinheiro';return}rm-=cost;wu[w]=lv+1;beep(900,.15);renderShop()};row.appendChild(b);el.appendChild(row)});
  $('shc').textContent='🪙 '+rm}
 $('gr').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(CO.down)return;throwGr()});
-$('sb').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(mode!='play')return;mode=CO.in?'play':'shop';jx=jy=0;keys.fire=0;keys.run=0;renderShop();$('shp').style.display='flex'});
-$('shx').onclick=()=>{$('shp').style.display='none';if(mode=='shop')mode='play'};
+$('sb').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(mode!='play')return;mode=CO.in?'play':'shop';jx=jy=0;keys.fire=0;keys.run=0;renderShop();$('shp').style.display='flex';if(CO.in){say('🛡️ Imune na loja! Os zumbis vão atrás dos seus amigos',3);try{if(CO.fn.pub)CO.fn.pub()}catch(e){}}});
+$('shx').onclick=()=>{$('shp').style.display='none';if(mode=='shop')mode='play';try{if(CO.in&&CO.fn.pub)CO.fn.pub()}catch(e){}};
 const BXS=[{id:'c',n:'Caixa Comum',col:'#3ddc63',p:1000},{id:'r',n:'Caixa Rara',col:'#3d8bff',p:4000},{id:'l',n:'Caixa Lendária',col:'#ffd21f',p:10000},{id:'m',n:'Caixa Mítica',col:'#ff2a2a',p:40000},{id:'wf',n:'Caixa de Fogo',col:'#ff5a1a',p:5000,gem:1,ws:'fogo',fx:'cfire'},{id:'wr',n:'Caixa de Raios',col:'#19d9ff',p:5000,gem:1,ws:'raio',fx:'craio'}],BXM={};BXS.forEach(b=>BXM[b.id]=b);
 let opening=0;
 function boxIds(b){return b.ws?WS.filter(w=>w.id.startsWith(b.ws)).map(w=>w.id):SK.map((s,i)=>i).filter(i=>SK[i].box==b.id&&!SK[i].d4vi)}
@@ -1345,8 +1367,9 @@ function dropCoin(x,z,g){const o=new THREE.Group(),m=new THREE.Mesh(CNg,CNm);m.r
 function popCoin(g){const e=document.createElement('div');e.className='cpop';e.textContent='+'+g+' 🪙';document.body.appendChild(e);setTimeout(()=>e.remove(),900)}
 const HL=[],BR=4.5,PT=[],dirtM=new THREE.MeshLambertMaterial({color:0x5a3a22});
 function dirt(x,z,sc){const pm=new THREE.Mesh(new THREE.CircleGeometry(.9*sc,16),new THREE.MeshBasicMaterial({color:0x2a1a0f}));pm.rotation.x=-Math.PI/2;pm.position.set(x,.06,z);scene.add(pm);HL.push({m:pm,t:2.5});for(let i=0;i<4;i++){const m=new THREE.Mesh(BX,dirtM),s=.12+R()*.15;m.scale.set(s,s,s);m.position.set(x+(R()-.5)*sc,.1,z+(R()-.5)*sc);scene.add(m);PT.push({m,vx:(R()-.5)*3,vy:3+R()*3,vz:(R()-.5)*3,t:.9})}}
-function bossStrike(f,msg){hp=hp*(1-f);if(hp<8)hp=0;say(msg,2.2);hurt=1;shake=Math.max(shake,.8);beep(70,.4,'sawtooth',.1)}
-function bossHit(z){z.hits=(z.hits||0)+1;if(z.bk){bossStrike(z.sf||.45,'\ud83d\udca5 '+z.bn+' tirou '+Math.round((z.sf||.45)*100)+'% da sua vida!');return}if(wave>=10){if(hp>=mh-.5){hp=Math.max(1,mh*.01);say('\ud83d\udc80 O chef\u00e3o te deixou com 1% de vida!',3)}else{hp=0;say('\u2620 O chef\u00e3o tirou o resto da sua vida!',3)}}else if(z.hits==1){hp=hp/2;say('\ud83d\udca5 O chef\u00e3o tirou metade da sua vida!',3)}else{hp=0;say('\u2620 O chef\u00e3o tirou o resto da sua vida!',3)}hurt=1}
+function shopImm(){return !!(CO.in&&$('shp').style.display=='flex')}
+function bossStrike(f,msg){if(shopImm())return;hp=hp*(1-f);if(hp<8)hp=0;say(msg,2.2);hurt=1;shake=Math.max(shake,.8);beep(70,.4,'sawtooth',.1)}
+function bossHit(z){if(shopImm())return;z.hits=(z.hits||0)+1;if(z.bk){bossStrike(z.sf||.45,'\ud83d\udca5 '+z.bn+' tirou '+Math.round((z.sf||.45)*100)+'% da sua vida!');return}if(wave>=10){if(hp>=mh-.5){hp=Math.max(1,mh*.01);say('\ud83d\udc80 O chef\u00e3o te deixou com 1% de vida!',3)}else{hp=0;say('\u2620 O chef\u00e3o tirou o resto da sua vida!',3)}}else if(z.hits==1){hp=hp/2;say('\ud83d\udca5 O chef\u00e3o tirou metade da sua vida!',3)}else{hp=0;say('\u2620 O chef\u00e3o tirou o resto da sua vida!',3)}hurt=1}
 function startJump(z){z.at=1;z.t=0;z.sx=z.x;z.sz=z.z;z.tx=plx;z.tz=plz;
  z.ring=new THREE.Mesh(new THREE.RingGeometry(BR-.25,BR,48),new THREE.MeshBasicMaterial({color:0xff2222,transparent:true,opacity:.9,side:THREE.DoubleSide}));
  z.fill=new THREE.Mesh(new THREE.CircleGeometry(BR,48),new THREE.MeshBasicMaterial({color:0xff2222,transparent:true,opacity:.25,side:THREE.DoubleSide}));
@@ -1671,7 +1694,7 @@ function update(dt){
  // zumbis
  grUpd(dt);if(!CO.g){bossAI(dt);roarAI(dt)}for(let i=PT.length-1;i>=0;i--){const p=PT[i];p.vy-=14*dt;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;if((p.t-=dt)<=0||p.m.position.y<0){scene.remove(p.m);PT.splice(i,1)}}for(const z of Z){const tg=coopTgt(z),dx=tg.x-z.x,dz=tg.z-z.z,d=Math.hypot(dx,dz);if(CO.g)coopStep(z,dt);
   if(CO.g||z.at||z.rise>0||z.ro>0||(z.shock>0&&!z.boss)){}else if(d>z.r+.5){z.x+=dx/d*z.sp*dt;z.z+=dz/d*z.sp*dt}
-  else if((z.cd-=dt)<=0){z.cd=.9;if(tg.r)coopHurt(tg.r,z.dmg);else{{const ab=Math.min(ar,z.dmg);ar-=ab;hp-=(z.dmg-ab)*rbDef()}hurt=1;SFX.hurt()}}
+  else if((z.cd-=dt)<=0){z.cd=.9;if(tg.r)coopHurt(tg.r,z.dmg);else if(!shopImm()){{const ab=Math.min(ar,z.dmg);ar-=ab;hp-=(z.dmg-ab)*rbDef()}hurt=1;SFX.hurt()}}
   z.h.g.rotation.y=(z.boss&&z.at==2&&z.dx!=null)?Math.atan2(z.dx,z.dz):Math.atan2(dx,dz);push(z,z.r);
   {const pr=z.shock>0&&!z.boss?0:1;z.h.lL.rotation.x=Math.sin(T*6+z.ph)*.7*pr;z.h.lR.rotation.x=-Math.sin(T*6+z.ph)*.7*pr}}
  for(let i=0;i<Z.length;i++)for(let j=i+1;j<Z.length;j++){const a=Z[i],b=Z[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz),m=a.r+b.r;if(d<m&&d>.001){const o=(m-d)/2;a.x-=dx/d*o;a.z-=dz/d*o;b.x+=dx/d*o;b.z+=dz/d*o}}
@@ -2084,7 +2107,7 @@ function skinPayload(){try{const k=curSkin(),i=SK.indexOf(k);if(i>=0)return{i:i,
 function pubLobby(){return db.ref('rooms/'+rid+'/p/'+me).update(Object.assign({n:name(),lv:(S&&S.lv)||1},skinPayload()))}
 function pub(){if(!db||!rid||!me)return;try{db.ref('rooms/'+rid+'/p/'+me).update(state())}catch(e){}}
 function firing(){try{return !!((keys.fire||keys[' ']||keys.f)&&!CO.down&&slots[sel]>=0&&(W[slots[sel]].m||(SM[sel]>0&&rl<=0)))}catch(e){return false}}
-function state(){return{x:+plx.toFixed(2),z:+plz.toFixed(2),ry:+Pl.g.rotation.y.toFixed(2),fa:+(fa||0).toFixed(2),hp:Math.max(0,Math.round(hp)),mh:Math.round(mh),d:CO.down?1:0,f:firing()?1:0}}
+function state(){return{x:+plx.toFixed(2),z:+plz.toFixed(2),ry:+Pl.g.rotation.y.toFixed(2),fa:+(fa||0).toFixed(2),hp:Math.max(0,Math.round(hp)),mh:Math.round(mh),d:CO.down?1:0,s:shopImm()?1:0,f:firing()?1:0}}
 
 /* ---------- sala ---------- */
 async function createRoom(){
@@ -2221,16 +2244,16 @@ F.frame=function(dt){
 /* anfitrião: escolhe o alvo mais próximo entre os vivos */
 F.tgt=function(z){
  if(!CO.h)return{x:plx,z:plz,r:0};
- let bx=plx,bz=plz,br=0,bd=(CO.down||hp<=0)?1e9:Math.hypot(plx-z.x,plz-z.z);
+ let bx=plx,bz=plz,br=0,bd=(CO.down||hp<=0||shopImm())?1e9:Math.hypot(plx-z.x,plz-z.z);
  const tn=nowS();
- for(const u in P){const p=P[u];if(p.x==null||p.d||(p.hp!=null&&p.hp<=0)||tn-(p.seen||0)>8)continue;const d=Math.hypot(p.x-z.x,p.z-z.z);if(d<bd){bd=d;bx=p.x;bz=p.z;br=u}}
+ for(const u in P){const p=P[u];if(p.x==null||p.d||p.s||(p.hp!=null&&p.hp<=0)||tn-(p.seen||0)>8)continue;const d=Math.hypot(p.x-z.x,p.z-z.z);if(d<bd){bd=d;bx=p.x;bz=p.z;br=u}}
  return{x:bx,z:bz,r:br}};
 F.hurt=function(u,d){hq[u]=(hq[u]||0)+d};
 /* super dash do chefão: lista de jogadores vivos (convidados primeiro, depois o anfitrião) */
 F.alive=function(){const L=[],tn=nowS();for(const u of Object.keys(P).sort()){const p=P[u];if(!p||p.x==null||p.d||(p.hp!=null&&p.hp<=0)||tn-(p.seen||0)>8)continue;L.push({x:p.x,z:p.z,u:u})}if(!CO.down&&hp>0)L.push({x:plx,z:plz,u:0});return L};
 F.drum=function(x,z){bcast({t:'fr',x:+x.toFixed(2),z:+z.toFixed(2)})};
 F.dashW=function(z){bcast({t:'dw',x:+z.sx.toFixed(2),z:+z.sz.toFixed(2),dx:+z.dx.toFixed(3),dz:+z.dz.toFixed(3),dd:+z.dd.toFixed(1),u:z.dtu||0})};
-F.dashHit=function(z){if(!z.dhu)z.dhu={};const tn=nowS();for(const u in P){const p=P[u];if(z.dhu[u]||!p||p.x==null||p.d||(p.hp!=null&&p.hp<=0)||tn-(p.seen||0)>8)continue;if(Math.hypot(p.x-z.x,p.z-z.z)<z.r+.9){z.dhu[u]=1;send(u,{t:'bh',w:wave,bk:z.bk?1:0,sf:z.sf||.45,bn:z.bn||''})}}};
+F.dashHit=function(z){if(!z.dhu)z.dhu={};const tn=nowS();for(const u in P){const p=P[u];if(z.dhu[u]||!p||p.x==null||p.d||p.s||(p.hp!=null&&p.hp<=0)||tn-(p.seen||0)>8)continue;if(Math.hypot(p.x-z.x,p.z-z.z)<z.r+.9){z.dhu[u]=1;send(u,{t:'bh',w:wave,bk:z.bk?1:0,sf:z.sf||.45,bn:z.bn||''})}}};
 F.kill=function(z,fd){if(!CO.h)return;kq.n++;kq.c+=fd||0;if(z.boss)kq.b=1};
 F.wave=function(){if(CO.h)bcast({t:'w'})};
 F.end=function(w,c,g){if(!CO.h||CO.ending)return;CO.ending=1;bcast({t:'e',w:w?1:0,c:c|0,g:g|0})};
@@ -2273,7 +2296,7 @@ function handle(v){
  if(!CO.in)return;
  switch(v.t){
   case 'h':{ /* dano que o anfitrião calculou pra mim */
-   if(mode!='play'||CO.down)break;
+   if(mode!='play'||CO.down||shopImm())break;
    const d=+v.d||0;{const ab=Math.min(ar,d);ar-=ab;hp-=(d-ab)*rbDef()}hurt=1;try{SFX.hurt()}catch(e){}break}
   case 'rv':
    if(CO.down&&(mode=='play'||mode=='shop')){coopRevive();toast('💖 Um amigo te reviveu!')}break;
@@ -2298,7 +2321,7 @@ function handle(v){
    const t0=nowS(),iv=setInterval(()=>{const e=nowS()-t0;m.material.opacity=.25+.2*Math.abs(Math.sin(e*12));if(e>1.9||(mode!='play'&&mode!='shop')){clearInterval(iv);scene.remove(m)}},50);
    say(v.u===me?'⚠ O chefão vai avançar em VOCÊ! Saia da linha!':'⚠ CUIDADO! O chefão vai avançar! Saia da linha!',2);try{beep(120,.8,'sawtooth')}catch(e){}break}
   case 'bh':{ /* o super dash do chefão te acertou */
-   if(mode!='play'||CO.down)break;
+   if(mode!='play'||CO.down||shopImm())break;
    if(v.bk){bossStrike(v.sf||.45,'💥 '+(v.bn||'Chefão')+' tirou '+Math.round((v.sf||.45)*100)+'% da sua vida!');break}
    if((v.w|0)>=10){if(hp>=mh-.5){hp=Math.max(1,mh*.01);say('💀 O chefão te deixou com 1% de vida!',3)}else{hp=0;say('☠ O chefão tirou o resto da sua vida!',3)}}
    else{CO.bhc=(CO.bhc|0)+1;if(CO.bhc==1){hp=hp/2;say('💥 O chefão tirou metade da sua vida!',3)}else{hp=0;say('☠ O chefão tirou o resto da sua vida!',3)}}
